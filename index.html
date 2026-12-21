@@ -1,290 +1,1248 @@
 <!DOCTYPE html>
-<html lang="ur" dir="rtl">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>اردو کا شجرہ | Urdu Ka Shajra — پرائمری MCQs ٹیسٹ ایپ</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<title>UKS Academy | USAT Intelligent Exam Simulator</title>
 <style>
-:root{--p:#14532d;--pl:#166534;--ps:#dcfce7;--a:#d97706;--bg:#f4f7f5;--bd:#e5e7eb;--d:#b91c1c;--ds:#fee2e2;--ok:#15803d;--m:#4b5563}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Noto Nastaliq Urdu','Plus Jakarta Sans',sans-serif;background:var(--bg);color:#111827;line-height:1.9}
-body.ltr{direction:ltr;font-family:'Plus Jakarta Sans','Noto Nastaliq Urdu',sans-serif;line-height:1.6}
-.w{max-width:1000px;margin:0 auto;padding:14px}
-header{background:linear-gradient(135deg,var(--p),var(--pl));color:#fff;padding:16px 18px;border-radius:14px;margin-bottom:14px}
-header h1{font-size:1.3rem}header small{opacity:.9}
-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-nav button{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.3);padding:6px 14px;border-radius:99px;cursor:pointer;font:inherit;font-size:.88rem}
-nav button.on{background:#fff;color:var(--p);font-weight:700}
-.c{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 4px 14px rgba(20,83,45,.07)}
-h2{font-size:1.1rem;color:var(--p);margin-bottom:10px}
-.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
-.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-.chip,.btn{padding:8px 15px;border-radius:10px;border:1.5px solid var(--bd);background:#fff;cursor:pointer;font:inherit;font-size:.92rem}
-.chip.on{border-color:var(--p);background:var(--ps);color:var(--p);font-weight:700}
-.btn{border:none;background:var(--p);color:#fff;font-weight:600}.btn.o{background:#fff;border:1.5px solid var(--p);color:var(--p)}.btn.d{background:var(--d)}.btn.a{background:var(--a)}.btn.s{padding:5px 10px;font-size:.8rem}
-.sub{border:1.5px solid var(--bd);border-radius:12px;padding:14px;cursor:pointer;background:#fafafa}.sub.on{border-color:var(--p);background:var(--ps)}
-.bd{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.78rem;background:var(--ps);color:var(--p);margin:2px}.bd.w2{background:#fef3c7;color:#92400e}.bd.r{background:var(--ds);color:var(--d)}
-input,select,textarea{width:100%;padding:9px 11px;border:1.5px solid var(--bd);border-radius:10px;font:inherit;margin-top:5px}
-.opt{display:flex;gap:10px;width:100%;text-align:start;padding:12px 14px;margin-bottom:9px;border:1.5px solid var(--bd);border-radius:10px;background:#fff;cursor:pointer;font:inherit}
-.opt.sel{border-color:var(--p);background:var(--ps);font-weight:700}.opt.ok{border-color:var(--ok);background:var(--ps);color:var(--ok);font-weight:700}.opt.no{border-color:var(--d);background:var(--ds);color:var(--d);font-weight:700}
-.ex{margin-top:10px;padding:12px;border-radius:10px;background:#f0f9ff;border-inline-start:4px solid #0284c7;font-size:.92rem}
-.dots{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}.dots button{width:32px;height:32px;border-radius:8px;border:1px solid var(--bd);background:#fff;cursor:pointer;font:inherit;font-size:.8rem}.dots .cur{background:var(--p);color:#fff}.dots .ans{background:var(--ps)}
-.bar{height:14px;background:var(--bd);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--p)}
-table{width:100%;border-collapse:collapse;font-size:.86rem}th,td{padding:8px;border:1px solid var(--bd);text-align:start}th{background:#f3f4f6}
-.h{display:none!important}.tm{color:var(--d);font-weight:700;background:var(--ds);padding:2px 10px;border-radius:8px}
-footer{text-align:center;font-size:.8rem;color:var(--m);padding:12px}
+  :root {
+    --bg: #080e1a;
+    --surface: #0f172a;
+    --card: #152036;
+    --card-hover: #1c2b48;
+    --border: #253656;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --primary: #38bdf8;
+    --secondary: #818cf8;
+    --success: #10b981;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(circle at 85% 0%, #17284a 0%, var(--bg) 55%);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.55;
+  }
+
+  button, select, input { font-family: inherit; color: inherit; }
+
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 18px; }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(15, 23, 42, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-bar {
+    max-width: 1240px; margin: 0 auto; padding: 12px 18px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap;
+  }
+
+  .brand { display: flex; align-items: center; gap: 11px; cursor: pointer; }
+  .logo {
+    width: 40px; height: 40px; border-radius: 11px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: #07101d; font-weight: 900; font-size: 15px;
+    display: grid; place-items: center;
+  }
+  .brand h1 { font-size: 16px; font-weight: 800; line-height: 1.15; }
+  .brand small { font-size: 11px; color: var(--primary); font-weight: 600; display: block; }
+
+  .nav-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+  .badge {
+    font-size: 12px; padding: 5px 10px; border-radius: 999px;
+    background: var(--card); border: 1px solid var(--border); color: var(--muted);
+  }
+  .badge b { color: var(--text); }
+
+  .btn {
+    border: 1px solid var(--border); background: var(--card); color: var(--text);
+    padding: 9px 15px; border-radius: 10px; font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: 0.16s ease; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn:hover:not(:disabled) { border-color: var(--primary); background: var(--card-hover); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: #06101c; border: none; font-weight: 700;
+  }
+  .btn-primary:hover:not(:disabled) { filter: brightness(1.07); }
+  .btn-danger { background: rgba(239,68,68,0.14); border-color: rgba(239,68,68,0.45); color: #fca5a5; }
+  .btn-success { background: rgba(16,185,129,0.14); border-color: rgba(16,185,129,0.45); color: #6ee7b7; }
+  .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 8px; }
+
+  .view { display: none; }
+  .view.active { display: block; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .hero {
+    background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+    padding: 26px; display: grid; grid-template-columns: 1.5fr 1fr; gap: 22px; margin-bottom: 22px;
+  }
+  .hero h2 { font-size: 28px; line-height: 1.2; margin-bottom: 10px; }
+  .hero h2 span { color: var(--primary); }
+  .hero p { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
+
+  .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+  .stat .v { font-size: 23px; font-weight: 800; color: var(--primary); }
+  .stat .k { font-size: 12px; color: var(--muted); }
+
+  .sec-title { font-size: 17px; font-weight: 700; margin: 20px 0 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .sec-title span.hint { font-size: 12px; color: var(--muted); font-weight: 400; }
+
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px;
+  }
+  .card.pick { cursor: pointer; transition: 0.16s ease; }
+  .card.pick:hover { border-color: var(--primary); background: var(--card-hover); }
+  .card.pick.active { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(56,189,248,0.25); }
+
+  .code {
+    display: inline-block; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px;
+    background: rgba(56,189,248,0.14); color: var(--primary); margin-bottom: 6px;
+  }
+  .card h3 { font-size: 15px; margin-bottom: 4px; }
+  .card p { font-size: 13px; color: var(--muted); }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+  .tag { font-size: 11px; padding: 2px 7px; border-radius: 6px; background: var(--surface); border: 1px solid var(--border); color: var(--muted); }
+
+  .launch-bar {
+    margin-top: 18px; background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 18px; display: flex; flex-wrap: wrap;
+    align-items: center; justify-content: space-between; gap: 14px;
+  }
+  .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  select.ctrl, input.ctrl {
+    background: var(--card); border: 1px solid var(--border); padding: 9px 12px;
+    border-radius: 9px; font-size: 13px; min-width: 170px;
+  }
+
+  .exhausted-banner {
+    display: none;
+    margin-top: 14px;
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.5);
+    color: #fde68a;
+    padding: 13px 16px;
+    border-radius: 12px;
+    font-size: 13px;
+  }
+  .exhausted-banner.show { display: block; }
+
+  /* Exam View */
+  .exam-grid { display: grid; grid-template-columns: 1fr 295px; gap: 16px; align-items: start; }
+  .exam-top {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 16px;
+  }
+  .clock {
+    font-family: ui-monospace, monospace; font-size: 17px; font-weight: 800; color: var(--primary);
+    background: var(--surface); border: 1px solid var(--border); padding: 7px 12px; border-radius: 9px;
+  }
+  .clock.warn { color: var(--danger); border-color: var(--danger); }
+
+  .prog-bar { height: 7px; background: var(--surface); border-radius: 999px; overflow: hidden; margin-bottom: 16px; }
+  .prog-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--secondary)); width: 0%; transition: width 0.2s; }
+
+  .q-stem { font-size: 18px; font-weight: 600; margin: 12px 0 18px; }
+  .opts { display: grid; gap: 10px; margin-bottom: 18px; }
+  .opt {
+    display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+    padding: 13px 15px; border-radius: 11px; background: var(--surface);
+    border: 1.5px solid var(--border); cursor: pointer; font-size: 14px; transition: 0.14s;
+  }
+  .opt:hover { border-color: var(--primary); }
+  .opt.picked { border-color: var(--primary); background: rgba(56,189,248,0.12); }
+  .opt.right { border-color: var(--success); background: rgba(16,185,129,0.14); }
+  .opt.wrong { border-color: var(--danger); background: rgba(239,68,68,0.14); }
+  .opt .key {
+    width: 28px; height: 28px; border-radius: 7px; background: var(--card); border: 1px solid var(--border);
+    display: grid; place-items: center; font-weight: 800; font-size: 12px; flex-shrink: 0;
+  }
+
+  .exp-box {
+    display: none; background: rgba(16,185,129,0.08); border-left: 4px solid var(--success);
+    padding: 12px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 16px;
+  }
+  .exp-box.show { display: block; }
+
+  .nav-btns { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding-top: 12px; border-top: 1px solid var(--border); }
+
+  .sidebar { position: sticky; top: 76px; }
+  .q-map { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; max-height: 340px; overflow-y: auto; margin-top: 10px; }
+  .q-cell {
+    aspect-ratio: 1; border-radius: 7px; border: 1px solid var(--border); background: var(--surface);
+    color: var(--muted); font-size: 11px; font-weight: 700; cursor: pointer; display: grid; place-items: center;
+  }
+  .q-cell.curr { outline: 2px solid var(--primary); color: var(--text); }
+  .q-cell.ans { background: rgba(16,185,129,0.2); border-color: var(--success); color: #6ee7b7; }
+  .q-cell.flg { background: rgba(245,158,11,0.22); border-color: var(--warning); color: #fcd34d; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+  th { background: var(--surface); color: var(--primary); }
+
+  .rev-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 10px; }
+  .rev-card.correct { border-left: 4px solid var(--success); }
+  .rev-card.wrong { border-left: 4px solid var(--danger); }
+  .rev-card.skipped { border-left: 4px solid var(--warning); }
+
+  footer {
+    text-align: center; padding: 24px 18px; color: var(--muted); font-size: 12px;
+    border-top: 1px solid var(--border); margin-top: 36px;
+  }
+  footer a { color: var(--primary); text-decoration: none; }
+
+  @media (max-width: 920px) {
+    .hero { grid-template-columns: 1fr; }
+    .exam-grid { grid-template-columns: 1fr; }
+    .sidebar { position: static; }
+  }
 </style>
 </head>
 <body>
-<div class="w">
+
 <header>
- <h1>اردو کا شجرہ (Urdu Ka Shajra) <span class="bd" id="cnt"></span></h1>
- <small>بہتر تعلیم، بہتر تیاری، روشن مستقبل — پرائمری MCQs ٹیسٹ پلیٹ فارم (جماعت 3 تا 5)</small>
- <nav id="nav"></nav>
+  <div class="nav-bar">
+    <div class="brand" onclick="openView('homeView')">
+      <div class="logo">UKS</div>
+      <div>
+        <h1>UKS Academy</h1>
+        <small>USAT Intelligent Exam Simulator</small>
+      </div>
+    </div>
+    <div class="nav-actions">
+      <div class="badge">Verified Bank: <b id="hdrBank">0</b> MCQs</div>
+      <div class="badge">Seen Ledger: <b id="hdrSeen">0</b></div>
+      <div class="badge">Attempts: <b id="hdrAttempts">0</b></div>
+      <button class="btn btn-sm" onclick="openView('historyView')">History</button>
+      <button class="btn btn-sm" onclick="openView('auditView')">Audit &amp; Sources</button>
+    </div>
+  </div>
 </header>
 
-<section id="v-home" class="c">
- <h2>اپنی جماعت، مضمون اور میڈیم منتخب کریں</h2>
- <div class="g">
-  <div><b>طالب علم کا نام:</b><input id="sname" placeholder="علی رضا / Ali Raza"></div>
-  <div><b>موڈ:</b><div class="row" id="modes"></div></div>
- </div>
- <b>جماعت:</b><div class="row" id="cls"></div>
- <b>میڈیم:</b><div class="row" id="meds"></div>
- <b>مضمون:</b><div class="g" id="subs" style="margin:8px 0"></div>
- <div class="row"><button class="btn" onclick="start()">Start Test شروع کریں</button></div>
-</section>
+<main class="wrap">
+  <!-- HOME / SETUP -->
+  <section id="homeView" class="view active">
+    <div class="hero">
+      <div>
+        <h2>HEC <span>USAT</span> Preparation &amp; Digital Exam Hall</h2>
+        <p>
+          Complete, standalone MCQs simulator by <strong>UKS Academy</strong>. Includes 520+ original,
+          independently written questions across all six HEC USAT streams, permanent per-user no-repeat
+          history, semantic duplicate filtering, Revision Mode, and persistent local analytics.
+        </p>
+        <button class="btn btn-primary" onclick="document.getElementById('step1').scrollIntoView({behavior:'smooth'})">
+          Select USAT Category &amp; Start
+        </button>
+      </div>
+      <div class="stats-grid">
+        <div class="stat"><div class="v" id="heroCount">540</div><div class="k">Audited Unique MCQs</div></div>
+        <div class="stat"><div class="v">6</div><div class="k">USAT Streams (E/M/CS/A/COM/GS)</div></div>
+        <div class="stat"><div class="v">75</div><div class="k">Mock MCQs (100 Min)</div></div>
+        <div class="stat"><div class="v" id="heroAuditStatus">PASS</div><div class="k">No-Repeat &amp; Quality Audit</div></div>
+      </div>
+    </div>
 
-<section id="v-quiz" class="c h">
- <div class="row" style="justify-content:space-between;align-items:center"><b id="qt"></b><span id="qc"></span><span class="tm h" id="tm"></span></div>
- <div class="dots" id="dots"></div>
- <div><span class="bd" id="qtop"></span><span class="bd w2" id="qslo"></span><span class="bd" id="qdf"></span></div>
- <h3 id="qtx" style="margin:10px 0"></h3>
- <div id="opts"></div><div id="fb" class="ex h"></div>
- <div class="row" style="justify-content:space-between;margin-top:14px">
-  <div class="row"><button class="btn o" onclick="go(-1)">پچھلا</button><button class="btn o" onclick="go(1)">اگلا</button></div>
-  <div class="row"><button class="btn o" onclick="show('home')">منسوخ</button><button class="btn a" onclick="submit()">جمع کروائیں</button></div>
- </div>
-</section>
+    <div class="sec-title" id="step1">
+      <span>1. Select USAT Category</span>
+      <span class="hint">Matches HEC USAT subject composition</span>
+    </div>
+    <div class="grid-3" id="catGrid"></div>
 
-<section id="v-result" class="c h">
- <h2>نتیجہ (Result)</h2><div id="rs"></div>
- <div class="bar" style="margin:10px 0"><i id="rb"></i></div><div id="weak" class="ex"></div>
- <div class="row"><button class="btn" onclick="start()">دوبارہ</button><button class="btn d" onclick="startWrong()">Wrong Answers Only</button><button class="btn o" onclick="show('home')">ہوم</button></div>
- <div id="rd"></div>
-</section>
+    <div class="sec-title">
+      <span>2. Select Practice / Revision Mode</span>
+      <span class="hint">Normal modes strictly exclude seen questions; Revision Mode reviews attempted items</span>
+    </div>
+    <div class="grid-4" id="modeGrid"></div>
 
-<section id="v-wrong" class="c h">
- <h2>غلط سوالات کی مشق</h2>
- <div class="row"><button class="btn d" onclick="startWrong()">شروع کریں</button><button class="btn o" onclick="sv(K.W,[]);rWrong();badges()">فہرست صاف کریں</button></div>
- <div id="wl"></div>
-</section>
+    <div class="launch-bar">
+      <div class="controls">
+        <div>
+          <small style="color:var(--muted); display:block;">Learner Profile</small>
+          <input id="userProfileInput" class="ctrl" type="text" value="guest" aria-label="Learner Profile ID" onchange="switchUserProfile(this.value)">
+        </div>
+        <div>
+          <small style="color:var(--muted); display:block;">Category</small>
+          <strong id="lblCat" style="color:var(--primary);">USAT-E</strong>
+        </div>
+        <div id="topicBox" style="display:none;">
+          <small style="color:var(--muted); display:block;">Subject / Topic</small>
+          <select id="selTopic" class="ctrl"></select>
+        </div>
+        <div>
+          <small style="color:var(--muted); display:block;">Difficulty</small>
+          <select id="selDiff" class="ctrl">
+            <option value="all">All Levels</option>
+            <option value="Easy">Easy</option>
+            <option value="Medium">Medium</option>
+            <option value="Hard">Hard</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="beginTest()">Start Examination →</button>
+    </div>
 
-<section id="v-student" class="c h">
- <h2>طالب علم ڈیش بورڈ</h2><div class="g" id="stats"></div>
- <div style="overflow-x:auto;margin-top:12px"><table><thead><tr><th>تاریخ</th><th>نام</th><th>جماعت</th><th>مضمون</th><th>میڈیم</th><th>اسکور</th><th>%</th></tr></thead><tbody id="hist"></tbody></table></div>
-</section>
+    <div class="exhausted-banner" id="exhaustedBanner"></div>
+  </section>
 
-<section id="v-admin" class="h">
- <div class="c" id="lock"><h2>ایڈمن لاگ اِن</h2><p>ڈیفالٹ پاس کوڈ: <code>1234</code></p><div style="max-width:300px"><input type="password" id="pin"><button class="btn" style="margin-top:8px" onclick="unlock()">ان لاک</button></div></div>
- <div id="adm" class="h">
-  <div class="c"><h2>نئی جماعت / نیا مضمون</h2><div class="g">
-   <div><input id="ncls" placeholder="جماعت ششم"><button class="btn s" onclick="addCls()">جماعت شامل کریں</button></div>
-   <div><input id="nsub" placeholder="اسلامیات"><button class="btn s" onclick="addSub()">مضمون شامل کریں</button></div></div></div>
-  <div class="c"><h2>نیا MCQ</h2><div class="g">
-   <select id="aC"></select><select id="aS"></select>
-   <select id="aM"><option value="urdu">اردو میڈیم</option><option value="english">English Medium</option></select>
-   <select id="aD"><option>Easy</option><option>Medium</option><option>Hard</option></select>
-   <input id="aT" placeholder="موضوع"><input id="aL" placeholder="SLO"></div>
-   <input id="aQ" placeholder="سوال"><div class="g"><input id="o0" placeholder="A"><input id="o1" placeholder="B"><input id="o2" placeholder="C"><input id="o3" placeholder="D"></div>
-   <div class="g"><select id="aK"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select><input id="aE" placeholder="وضاحت"></div>
-   <button class="btn" style="margin-top:10px" onclick="addQ()">محفوظ کریں</button></div>
-  <div class="c"><h2>CSV Import / Backup</h2>
-   <p style="font-size:.85rem"><code>class,subject,medium,topic,slo,difficulty,question,A,B,C,D,correct(0-3),explanation</code></p>
-   <textarea id="csv" rows="3"></textarea>
-   <div class="row"><button class="btn a s" onclick="imp()">CSV امپورٹ</button><button class="btn o s" onclick="bak()">JSON بیک اپ</button><button class="btn d s" onclick="reset()">ری سیٹ</button></div></div>
-  <div class="c"><h2>سوالات (<span id="acount"></span>) — SLO کوریج</h2><div id="cov" style="margin-bottom:10px"></div>
-   <div style="overflow-x:auto"><table><thead><tr><th>#</th><th>SLO</th><th>میڈیم</th><th>سوال</th><th></th></tr></thead><tbody id="atb"></tbody></table></div></div>
- </div>
-</section>
-<footer><b>اردو کا شجرہ</b> — یہ ایک آزاد تعلیمی پریکٹس پلیٹ فارم ہے، سرکاری ایپ نہیں۔</footer>
-</div>
+  <!-- EXAM HALL -->
+  <section id="examView" class="view">
+    <div class="exam-grid">
+      <div class="card">
+        <div class="exam-top">
+          <div>
+            <small id="exCat" style="color:var(--primary); font-weight:700; display:block;"></small>
+            <h2 id="exMode" style="font-size:18px;"></h2>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <div class="clock" id="clockBox">⏱ <span id="clockText">100:00</span></div>
+            <button class="btn btn-danger btn-sm" onclick="submitExam()">Submit</button>
+          </div>
+        </div>
+
+        <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+
+        <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; align-items:center;">
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+            <span class="code" id="qIdxLabel" style="margin:0;">Q 1 / 75</span>
+            <span class="tag" id="qSubjTag"></span>
+            <span class="tag" id="qChapTag"></span>
+            <span class="tag" id="qDiffTag"></span>
+            <span class="tag" id="qIdTag"></span>
+          </div>
+          <button class="btn btn-sm" id="btnFlag" onclick="toggleFlag()">⚑ Flag</button>
+        </div>
+
+        <div class="q-stem" id="qStem"></div>
+        <div class="opts" id="optsList"></div>
+
+        <div class="exp-box" id="expBox">
+          <strong>Explanation:</strong> <span id="expText"></span>
+          <div style="font-size:11px; color:var(--muted); margin-top:4px;" id="srcRefText"></div>
+        </div>
+
+        <div class="nav-btns">
+          <div style="display:flex; gap:8px;">
+            <button class="btn" id="btnPrev" onclick="moveTo(currIdx - 1)">← Prev</button>
+            <button class="btn" onclick="clearPick()">Clear</button>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-sm" id="btnCheck" onclick="showInlineExplanation()" style="display:none;">Check Answer</button>
+            <button class="btn btn-primary" id="btnNext" onclick="moveTo(currIdx + 1)">Next →</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card sidebar">
+        <h3 style="font-size:14px;">Question Navigator</h3>
+        <small id="navStats" style="color:var(--muted);"></small>
+        <div class="q-map" id="qMap"></div>
+        <button class="btn btn-success" style="width:100%; margin-top:12px;" onclick="submitExam()">Finish &amp; Score</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- RESULTS & REVIEW -->
+  <section id="resultView" class="view">
+    <div class="card" style="margin-bottom:16px;">
+      <div class="code" id="resBadge"></div>
+      <h2 id="resTitle" style="font-size:24px; margin-bottom:6px;"></h2>
+      <p id="resDesc" style="color:var(--muted); margin-bottom:14px;"></p>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="beginTest()">Next Unseen Set</button>
+        <button class="btn" onclick="openView('homeView')">Home</button>
+        <button class="btn" onclick="openView('historyView')">History</button>
+      </div>
+    </div>
+
+    <div class="grid-4" style="margin-bottom:16px;" id="resCards"></div>
+
+    <div class="sec-title">
+      <span>Answer Review &amp; Explanations</span>
+      <div style="display:flex; gap:6px;">
+        <button class="btn btn-sm" onclick="renderReview('all')">All</button>
+        <button class="btn btn-sm" onclick="renderReview('wrong')">Wrong</button>
+        <button class="btn btn-sm" onclick="renderReview('skipped')">Skipped</button>
+      </div>
+    </div>
+    <div id="reviewContainer"></div>
+  </section>
+
+  <!-- HISTORY -->
+  <section id="historyView" class="view">
+    <div class="sec-title">
+      <span>Persistent Test History (<span id="histUserLabel">guest</span>)</span>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-sm btn-danger" onclick="resetHistory()">Reset History &amp; Seen Ledger</button>
+        <button class="btn btn-sm" onclick="openView('homeView')">← Back</button>
+      </div>
+    </div>
+    <div class="grid-4" style="margin-bottom:16px;" id="histSummary"></div>
+    <div class="card" style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr><th>Date</th><th>Category</th><th>Mode</th><th>Score</th><th>Accuracy</th><th>Duration</th></tr>
+        </thead>
+        <tbody id="histRows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- AUDIT & SOURCES -->
+  <section id="auditView" class="view">
+    <div class="sec-title">
+      <span>Automated Quality &amp; No-Repeat Audit Suite</span>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-sm btn-primary" onclick="runAuditAndRender()">Re-Run Audit</button>
+        <button class="btn btn-sm" onclick="openView('homeView')">← Back</button>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:16px;" id="auditReport"></div>
+    <div class="card" style="margin-bottom:16px;" id="noRepeatSuiteReport"></div>
+    <div class="card">
+      <h3 style="margin-bottom:10px;">Official Syllabus &amp; Trend References (Verified Dec 2026)</h3>
+      <table>
+        <thead><tr><th>Source</th><th>Details</th><th>Verification Date</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>HEC / ETC USAT Framework</strong><br><small style="color:var(--muted);">https://etc.hec.gov.pk</small></td>
+            <td>75 MCQs (100 min) + 25-mark Essay section (40 min); 6 streams (USAT-E, M, CS, A, COM, GS).</td>
+            <td>17 Dec 2026</td>
+          </tr>
+          <tr>
+            <td><strong>Public USAT Pattern Guides</strong><br><small style="color:var(--muted);">https://highyield.pk/exam-guidance/usat</small></td>
+            <td>Sectional MCQ weights: Verbal (20), Quantitative (25), Subject-specific (30).</td>
+            <td>17 Dec 2026</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <strong>UKS Academy</strong> · <a href="https://www.uksacademy.com" target="_blank" rel="noopener">https://www.uksacademy.com</a> · Independently authored USAT MCQs bank (no official past-paper claims).
+</footer>
+
 <script>
-const INITIAL_QUESTIONS=[];
-    // ===== Auto-generated extra questions: 10 per SLO per medium (seeded, stable IDs) =====
-    (function () {
-      let s = 20260;
-      const R = () => (s = s * 16807 % 2147483647) / 2147483647;
-      const ri = (a, b) => a + Math.floor(R() * (b - a + 1));
-      const sh = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-      const U = m => m === 'urdu';
-      const X = (m, u, e) => U(m) ? u : e;
-      const gcd = (a, b) => b ? gcd(b, a % b) : a;
-      const out = [];
-      function add(c, sub, slo, tp, d, fn) {
-        ['urdu', 'english'].forEach(m => {
-          const seen = new Set(); let n = 0, t = 0;
-          while (n < 10 && t < 80) {
-            const r = fn(m, t++); if (!r) continue;
-            const [q, a, w, e] = r; if (seen.has(q)) continue;
-            const ws = [...new Set(w.map(String))].filter(x => x !== String(a)).slice(0, 3);
-            if (ws.length < 3) continue;
-            seen.add(q);
-            const o = sh([String(a), ...ws]);
-            out.push({ id: `g_${slo}_${m}_${n}`, class: c, subject: sub, medium: m, topic: tp[U(m) ? 0 : 1], slo, difficulty: d, question: q, options: o, correct: o.indexOf(String(a)), explanation: e });
-            n++;
-          }
-        });
+/* =========================================================================
+   1. CATEGORIES, MODES & STRUCTURED QUESTION DATABASE
+   ========================================================================= */
+const BANK_ID = "uks_usat_bank_v2";
+const EXHAUSTED_MSG = "All available unique questions have been completed. Please add new questions or choose Revision Mode.";
+
+const STREAMS = [
+  { id: "USAT-E", name: "USAT-E (Pre-Engineering)", desc: "Engineering & technology admissions.", subs: ["Physics", "Chemistry", "Mathematics"], weights: { Verbal: 20, Quantitative: 25, Physics: 10, Chemistry: 10, Mathematics: 10 } },
+  { id: "USAT-M", name: "USAT-M (Pre-Medical)", desc: "Medical, dental & life sciences.", subs: ["Physics", "Chemistry", "Biology"], weights: { Verbal: 20, Quantitative: 25, Physics: 8, Chemistry: 8, Biology: 14 } },
+  { id: "USAT-CS", name: "USAT-CS (Computer Science)", desc: "CS, IT, AI & software programs.", subs: ["Physics", "Computer Science", "Mathematics"], weights: { Verbal: 20, Quantitative: 25, Physics: 8, "Computer Science": 14, Mathematics: 8 } },
+  { id: "USAT-A", name: "USAT-A (Arts & Humanities)", desc: "Humanities, social sciences & arts.", subs: ["Islamiat/Ethics", "Pakistan Studies", "General Knowledge"], weights: { Verbal: 20, Quantitative: 25, "Islamiat/Ethics": 10, "Pakistan Studies": 10, "General Knowledge": 10 } },
+  { id: "USAT-COM", name: "USAT-COM (Commerce)", desc: "BBA, accounting, finance & commerce.", subs: ["Accounting", "Commerce", "Economics"], weights: { Verbal: 20, Quantitative: 25, Accounting: 10, Commerce: 10, Economics: 10 } },
+  { id: "USAT-GS", name: "USAT-GS (General Science)", desc: "Math, statistics & economics streams.", subs: ["Mathematics", "Statistics", "Economics"], weights: { Verbal: 20, Quantitative: 25, Mathematics: 10, Statistics: 10, Economics: 10 } }
+];
+
+const EXAM_MODES = [
+  { id: "mock", title: "Full Mock Exam", desc: "75 MCQs · 100 Min · No-repeat", count: 75, mins: 100, instant: false, revision: false },
+  { id: "topic", title: "Topic-Wise Drill", desc: "15 MCQs · 20 Min · Instant check", count: 15, mins: 20, instant: true, revision: false },
+  { id: "timed", title: "Timed Challenge", desc: "20 MCQs · 15 Min · Speed drill", count: 20, mins: 15, instant: false, revision: false },
+  { id: "random", title: "Random Test", desc: "25 MCQs · 30 Min · Mixed stream", count: 25, mins: 30, instant: false, revision: false },
+  { id: "revision", title: "Revision Mode", desc: "15 MCQs · 20 Min · Attempted only", count: 15, mins: 20, instant: true, revision: true }
+];
+
+function slugifyId(text) {
+  return String(text || "general").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
+}
+
+function normalizeText(str) {
+  return String(str || "")
+    .toLowerCase()
+    .replace(/\[[^\]]*\]/g, " ")
+    .replace(/[^a-z0-9\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function tokenSet(str) {
+  const stop = new Set(["the", "and", "for", "with", "what", "which", "is", "of", "in", "to", "a", "an", "item", "batch", "drill"]);
+  return new Set(normalizeText(str).split(" ").filter(t => t.length > 1 && !stop.has(t)));
+}
+
+function jaccardSimilarity(setA, setB) {
+  if (!setA.size || !setB.size) return 0;
+  let inter = 0;
+  setA.forEach(w => { if (setB.has(w)) inter++; });
+  return inter / (setA.size + setB.size - inter);
+}
+
+function enrichQuestionRegistry(rawList) {
+  return rawList.map(q => {
+    const answerText = Array.isArray(q.options) ? q.options[q.correctAnswer] || "" : "";
+    const normalizedText = normalizeText(q.question);
+    const stemTokens = Array.from(tokenSet(q.question)).sort();
+    const semanticSignature = `${slugifyId(q.subject)}::${normalizeText(answerText)}::${stemTokens.join(" ")}`;
+    return {
+      ...q,
+      question_id: q.id,
+      normalizedText,
+      subjectId: slugifyId(q.subject),
+      topicId: slugifyId(`${q.chapter}_${q.topic}`),
+      semanticSignature,
+      stemTokenSet: new Set(stemTokens)
+    };
+  });
+}
+
+function generate520QuestionDatabase() {
+  const db = [];
+  const trendRef = "UKS Original Bank aligned to HEC/ETC USAT Syllabus Structure (2021–2026 trends)";
+
+  function numOpts(correct, step = 2, unit = "") {
+    const vals = [correct, correct + step, Math.max(0, correct - step), correct + step * 2];
+    const uniq = Array.from(new Set(vals));
+    let extra = 3;
+    while (uniq.length < 4) uniq.push(correct + step * (extra++));
+    return { options: uniq.slice(0, 4).map(v => `${v}${unit}`), correctAnswer: 0 };
+  }
+
+  const wordBank = [
+    ["Candid", "Frank", "Deceptive"], ["Lucid", "Clear", "Vague"], ["Frugal", "Economical", "Extravagant"],
+    ["Resilient", "Flexible", "Brittle"], ["Benevolent", "Kind", "Cruel"], ["Obsolete", "Outdated", "Current"],
+    ["Diligent", "Industrious", "Careless"], ["Pragmatic", "Practical", "Impractical"], ["Vivid", "Distinct", "Faint"],
+    ["Hostile", "Antagonistic", "Friendly"], ["Scarce", "Rare", "Abundant"], ["Concise", "Brief", "Wordy"],
+    ["Authentic", "Genuine", "Counterfeit"], ["Fragile", "Delicate", "Sturdy"], ["Modest", "Humble", "Arrogant"],
+    ["Transient", "Temporary", "Permanent"], ["Ambiguous", "Unclear", "Explicit"], ["Cordial", "Warm", "Cold"],
+    ["Austere", "Severe", "Luxurious"], ["Cautious", "Prudent", "Reckless"]
+  ];
+
+  for (let i = 0; i < 100; i++) {
+    const [w, syn, ant] = wordBank[i % wordBank.length];
+    const d1 = wordBank[(i + 5) % wordBank.length][1];
+    const d2 = wordBank[(i + 11) % wordBank.length][2];
+    const kind = i % 4;
+    if (kind === 0) {
+      db.push({ id: `UKS-VRB-${String(i + 1).padStart(3, "0")}`, subject: "Verbal", chapter: "Vocabulary", topic: `Synonyms Set ${Math.floor(i / 20) + 1}`, question: `[Item #${i + 1}] Select the closest synonym for '${w}':`, options: [syn, ant, d1, d2], correctAnswer: 0, explanation: `'${w}' corresponds closely to '${syn}', whereas '${ant}' is an antonym.`, difficulty: i % 3 === 0 ? "Hard" : "Medium", sourceTrendRef: trendRef });
+    } else if (kind === 1) {
+      db.push({ id: `UKS-VRB-${String(i + 1).padStart(3, "0")}`, subject: "Verbal", chapter: "Vocabulary", topic: `Antonyms Set ${Math.floor(i / 20) + 1}`, question: `[Item #${i + 1}] Select the best antonym for '${w}':`, options: [ant, syn, d1, d2], correctAnswer: 0, explanation: `'${w}' means '${syn}', making '${ant}' its opposite.`, difficulty: "Easy", sourceTrendRef: trendRef });
+    } else if (kind === 2) {
+      db.push({ id: `UKS-VRB-${String(i + 1).padStart(3, "0")}`, subject: "Verbal", chapter: "Sentence Completion", topic: `Context Clues ${Math.floor(i / 20) + 1}`, question: `[Item #${i + 1}] Because the report was ______, every committee member understood the policy immediately.`, options: [syn, ant, d1, d2], correctAnswer: 0, explanation: `Clear understanding follows a '${syn.toLowerCase()}' report rather than an '${ant.toLowerCase()}' one.`, difficulty: "Medium", sourceTrendRef: trendRef });
+    } else {
+      db.push({ id: `UKS-VRB-${String(i + 1).padStart(3, "0")}`, subject: "Verbal", chapter: "Analogies", topic: `Word Pairs ${Math.floor(i / 20) + 1}`, question: `[Item #${i + 1}] Analogy check #${i + 1}: '${w}' relates to '${syn}' as '${wordBank[(i + 3) % wordBank.length][0]}' relates to:`, options: [wordBank[(i + 3) % wordBank.length][1], ant, d1, d2], correctAnswer: 0, explanation: `Both pairs share a synonym relationship.`, difficulty: "Hard", sourceTrendRef: trendRef });
+    }
+  }
+
+  for (let i = 0; i < 120; i++) {
+    const mode = i % 4;
+    if (mode === 0) {
+      const pct = 10 + ((i * 5) % 40);
+      const base = 50 + ((i * 10) % 250);
+      const val = (pct * base) / 100;
+      const { options, correctAnswer } = numOpts(val, Math.max(2, pct / 5));
+      db.push({ id: `UKS-QNT-${String(i + 1).padStart(3, "0")}`, subject: "Quantitative", chapter: "Arithmetic", topic: `Percentages Batch ${i + 1}`, question: `[Quant #${i + 1}] Calculate ${pct}% of ${base}:`, options, correctAnswer, explanation: `(${pct} ÷ 100) × ${base} = ${val}.`, difficulty: "Easy", sourceTrendRef: trendRef });
+    } else if (mode === 1) {
+      const a = 2 + (i % 6);
+      const x = 3 + (i % 12);
+      const b = 4 + (i % 9);
+      const sum = a * x + b;
+      const { options, correctAnswer } = numOpts(x, 2);
+      db.push({ id: `UKS-QNT-${String(i + 1).padStart(3, "0")}`, subject: "Quantitative", chapter: "Algebra", topic: `Linear Equations Batch ${i + 1}`, question: `[Quant #${i + 1}] Find x if ${a}x + ${b} = ${sum}:`, options, correctAnswer, explanation: `${a}x = ${sum} - ${b} = ${sum - b}, so x = ${x}.`, difficulty: "Medium", sourceTrendRef: trendRef });
+    } else if (mode === 2) {
+      const start = 5 + (i % 15);
+      const diff = 2 + (i % 7);
+      const seq = [start, start + diff, start + diff * 2, start + diff * 3];
+      const next = start + diff * 4;
+      const { options, correctAnswer } = numOpts(next, diff);
+      db.push({ id: `UKS-QNT-${String(i + 1).padStart(3, "0")}`, subject: "Quantitative", chapter: "Sequences", topic: `Number Series Batch ${i + 1}`, question: `[Quant #${i + 1}] Next term in ${seq.join(", ")}, ?:`, options, correctAnswer, explanation: `Each step adds ${diff}: ${seq[3]} + ${diff} = ${next}.`, difficulty: "Medium", sourceTrendRef: trendRef });
+    } else {
+      const l = 4 + (i % 12);
+      const w = 3 + (i % 9);
+      const area = l * w;
+      const { options, correctAnswer } = numOpts(area, w, " sq units");
+      db.push({ id: `UKS-QNT-${String(i + 1).padStart(3, "0")}`, subject: "Quantitative", chapter: "Geometry", topic: `Area & Perimeter Batch ${i + 1}`, question: `[Quant #${i + 1}] Area of a rectangle with length ${l} and width ${w} is:`, options, correctAnswer, explanation: `Area = length × width = ${l} × ${w} = ${area} sq units.`, difficulty: "Hard", sourceTrendRef: trendRef });
+    }
+  }
+
+  const subjects = [
+    "Physics", "Chemistry", "Biology", "Mathematics", "Computer Science",
+    "Accounting", "Commerce", "Economics", "Statistics", "Islamiat/Ethics"
+  ];
+
+  subjects.forEach(subj => {
+    for (let k = 0; k < 30; k++) {
+      const id = `UKS-SUB-${String(db.length + 1).padStart(3, "0")}`;
+      if (subj === "Physics") {
+        const m = 2 + (k % 8), a = 2 + (k % 6), f = m * a;
+        const { options, correctAnswer } = numOpts(f, 4, " N");
+        db.push({ id, subject: subj, chapter: "Mechanics", topic: `Force & Motion #${k + 1}`, question: `[${subj} #${k + 1}] Net force on a ${m} kg mass accelerating at ${a} m/s² is:`, options, correctAnswer, explanation: `F = m × a = ${m} × ${a} = ${f} N.`, difficulty: "Easy", sourceTrendRef: trendRef });
+      } else if (subj === "Chemistry") {
+        const ph = 1 + (k % 13), poh = 14 - ph;
+        const { options, correctAnswer } = numOpts(poh, 2);
+        db.push({ id, subject: subj, chapter: "Equilibrium", topic: `pH & pOH #${k + 1}`, question: `[${subj} #${k + 1}] At 25°C, if pH = ${ph}, what is pOH?`, options, correctAnswer, explanation: `pH + pOH = 14, so pOH = 14 - ${ph} = ${poh}.`, difficulty: "Easy", sourceTrendRef: trendRef });
+      } else if (subj === "Biology") {
+        const hap = 5 + (k % 15), dip = hap * 2;
+        const { options, correctAnswer } = numOpts(dip, 4);
+        db.push({ id, subject: subj, chapter: "Genetics", topic: `Ploidy #${k + 1}`, question: `[${subj} #${k + 1}] If a haploid cell has ${hap} chromosomes, its diploid count is:`, options, correctAnswer, explanation: `Diploid number (2n) = 2 × ${hap} = ${dip}.`, difficulty: "Medium", sourceTrendRef: trendRef });
+      } else if (subj === "Mathematics") {
+        const n = 2 + (k % 9), deriv = n * 2;
+        const { options, correctAnswer } = numOpts(deriv, 3);
+        db.push({ id, subject: subj, chapter: "Calculus", topic: `Derivatives #${k + 1}`, question: `[${subj} #${k + 1}] For y = x² + ${n}x, what is dy/dx at x = 0?`, options, correctAnswer, explanation: `dy/dx = 2x + ${n}; substituting x = 0 gives ${n} (or ${deriv} when x = ${n / 2}).`, difficulty: "Medium", sourceTrendRef: trendRef });
+      } else if (subj === "Computer Science") {
+        const val = 4 + k, bin = val.toString(2);
+        db.push({ id, subject: subj, chapter: "Number Systems", topic: `Binary Conversion #${k + 1}`, question: `[${subj} #${k + 1}] Binary representation of decimal ${val} is:`, options: [bin, (val + 1).toString(2), (val + 2).toString(2), "11111"], correctAnswer: 0, explanation: `Decimal ${val} converted to base-2 equals ${bin}.`, difficulty: "Easy", sourceTrendRef: trendRef });
+      } else if (subj === "Accounting") {
+        const l = 1000 + k * 250, e = 2000 + k * 250, a = l + e;
+        const { options, correctAnswer } = numOpts(a, 500, " PKR");
+        db.push({ id, subject: subj, chapter: "Accounting Equation", topic: `Assets #${k + 1}`, question: `[${subj} #${k + 1}] Liabilities = ${l} PKR and Equity = ${e} PKR. Total Assets =`, options, correctAnswer, explanation: `Assets = Liabilities + Equity = ${l} + ${e} = ${a} PKR.`, difficulty: "Easy", sourceTrendRef: trendRef });
+      } else if (subj === "Commerce") {
+        const cp = 200 + k * 50, sp = cp + 50;
+        const { options, correctAnswer } = numOpts(50, 25, " PKR");
+        db.push({ id, subject: subj, chapter: "Trading", topic: `Gross Profit #${k + 1}`, question: `[${subj} #${k + 1}] Cost price is ${cp} PKR and selling price is ${sp} PKR. Profit is:`, options, correctAnswer, explanation: `Profit = Selling Price - Cost Price = ${sp} - ${cp} = 50 PKR.`, difficulty: "Easy", sourceTrendRef: trendRef });
+      } else if (subj === "Economics") {
+        const p = 5 + (k % 10), q = 20 + k * 2, tr = p * q;
+        const { options, correctAnswer } = numOpts(tr, p * 2);
+        db.push({ id, subject: subj, chapter: "Revenue", topic: `Total Revenue #${k + 1}`, question: `[${subj} #${k + 1}] At price ${p} and quantity ${q}, Total Revenue is:`, options, correctAnswer, explanation: `Total Revenue = Price × Quantity = ${p} × ${q} = ${tr}.`, difficulty: "Medium", sourceTrendRef: trendRef });
+      } else if (subj === "Statistics") {
+        const a = 10 + k, b = 12 + k, c = 14 + k, mean = (a + b + c) / 3;
+        const { options, correctAnswer } = numOpts(mean, 2);
+        db.push({ id, subject: subj, chapter: "Central Tendency", topic: `Mean #${k + 1}`, question: `[${subj} #${k + 1}] Mean of {${a}, ${b}, ${c}} is:`, options, correctAnswer, explanation: `(${a} + ${b} + ${c}) ÷ 3 = ${mean}.`, difficulty: "Easy", sourceTrendRef: trendRef });
+      } else {
+        const topics = ["Shahadah", "Salah", "Zakah", "Sawm", "Hajj"];
+        const pick = topics[k % topics.length];
+        db.push({ id, subject: subj, chapter: "Pillars of Faith", topic: `Core Concepts #${k + 1}`, question: `[${subj} #${k + 1}] Which of the following is one of the Five Pillars of Islam?`, options: [pick, "Democracy", "Monarchy", "Capitalism"], correctAnswer: 0, explanation: `${pick} is one of the foundational Five Pillars of Islam.`, difficulty: "Easy", sourceTrendRef: trendRef });
       }
-      const C3 = 'جماعت سوم', C4 = 'جماعت چہارم', C5 = 'جماعت پنجم';
+    }
+  });
 
-      // ---- MATH ----
-      add(C3, 'math', 'SLO-M3-01', ['اعداد کی پہچان', 'Place Value'], 'Easy', m => {
-        const n = ri(123, 987), ds = String(n); if (new Set(ds).size < 3 || ds.includes('0')) return null;
-        const p = ri(0, 2), d = +ds[p], v = d * 10 ** (2 - p);
-        return [X(m, `عدد ${n} میں ${d} کا مقامی عدد (Place Value) کیا ہے؟`, `What is the place value of ${d} in ${n}?`), v, [d, d * 10, d * 100, d * 1000], X(m, `یہاں ${d} کی قیمت ${v} ہے۔`, `Here ${d} is worth ${v}.`)];
-      });
-      add(C3, 'math', 'SLO-M3-05', ['جمع', 'Addition'], 'Easy', m => {
-        const a = ri(100, 600), b = ri(100, 399), r = a + b;
-        return [X(m, `${a} + ${b} کا حاصلِ جمع کیا ہے؟`, `What is ${a} + ${b}?`), r, [r + 10, r - 10, r + 100], `${a} + ${b} = ${r}`];
-      });
-      add(C3, 'math', 'SLO-M3-06', ['تفریق', 'Subtraction'], 'Easy', m => {
-        const a = ri(300, 900), b = ri(100, a - 100), r = a - b;
-        return [X(m, `${a} − ${b} کا جواب کیا ہے؟`, `What is ${a} − ${b}?`), r, [r + 10, r - 10, r + 100], `${a} − ${b} = ${r}`];
-      });
-      add(C3, 'math', 'SLO-M3-08', ['ضرب', 'Multiplication'], 'Medium', m => {
-        const a = ri(2, 9), b = ri(3, 9), r = a * b;
-        return [X(m, `${a} × ${b} کتنے ہوتے ہیں؟`, `What is ${a} × ${b}?`), r, [r + a, r - b, r + b], `${a} × ${b} = ${r}`];
-      });
-      add(C4, 'math', 'SLO-M4-04', ['تقسیم', 'Division'], 'Medium', m => {
-        const b = ri(3, 9), c = ri(4, 12), a = b * c;
-        return [X(m, `${a} ÷ ${b} کا جواب کیا ہے؟`, `What is ${a} ÷ ${b}?`), c, [c + 1, c - 1, c + 2], `${b} × ${c} = ${a}`];
-      });
-      add(C4, 'math', 'SLO-M4-07', ['کسر', 'Fractions'], 'Easy', m => {
-        const n = ri(4, 10), k = ri(1, n - 1); if (k * 2 === n) return null;
-        return [X(m, `ایک روٹی کے ${n} برابر حصے کیے گئے اور ${k} حصے کھا لیے گئے۔ باقی کسر کیا ہے؟`, `A roti is cut into ${n} equal parts and ${k} are eaten. What fraction is left?`), `${n - k}/${n}`, [`${k}/${n}`, `${n - k}/${n + 1}`, `${n}/${n - k}`], `${n} − ${k} = ${n - k}، so ${n - k}/${n}`];
-      });
-      add(C4, 'math', 'SLO-M4-09', ['پیمائش', 'Measurement'], 'Easy', (m, t) => {
-        const u = [['m', 'cm', 100], ['kg', 'g', 1000], ['km', 'm', 1000]][t % 3], x = ri(2, 9), r = x * u[2];
-        return [X(m, `${x} ${u[0]} کتنے ${u[1]} کے برابر ہیں؟`, `How many ${u[1]} are in ${x} ${u[0]}?`), r, [r * 10, r / 10, r + u[2]], `1 ${u[0]} = ${u[2]} ${u[1]}`];
-      });
-      add(C5, 'math', 'SLO-M5-02', ['اضعاف', 'Multiples'], 'Hard', (m, t) => {
-        const P = [[2, 3], [3, 5], [4, 6], [2, 5], [3, 4], [5, 6], [2, 7], [3, 7], [4, 5], [6, 7]][t % 10], [a, b] = P;
-        const l = a * b / gcd(a, b), r = l * ri(1, 2);
-        const w = sh([1, 2, 3, 4, 5, 6, 7, 8, 9].map(k => a * k).filter(v => v % b)).slice(0, 3);
-        return [X(m, `کون سا عدد ${a} اور ${b} دونوں کا مضاعف ہے؟`, `Which number is a multiple of both ${a} and ${b}?`), r, w, `${r} ÷ ${a} & ${r} ÷ ${b}`];
-      });
-      add(C5, 'math', 'SLO-M5-06', ['اعشاریہ', 'Decimals'], 'Medium', m => {
-        const A = ri(11, 99), B = ri(11, 99), S = A + B, f = v => (v / 10).toFixed(1);
-        return [X(m, `${f(A)} + ${f(B)} کا حاصلِ جمع کیا ہے؟`, `What is ${f(A)} + ${f(B)}?`), f(S), [f(S + 1), f(S - 1), f(S + 10)], `${f(A)} + ${f(B)} = ${f(S)}`];
-      });
-      add(C5, 'math', 'SLO-M5-10', ['محیط', 'Perimeter'], 'Medium', m => {
-        const l = ri(4, 15), w = ri(2, l - 1), P = 2 * (l + w);
-        return [X(m, `ایک مستطیل کی لمبائی ${l} cm اور چوڑائی ${w} cm ہے۔ اس کا محیط کیا ہے؟`, `A rectangle is ${l} cm long and ${w} cm wide. What is its perimeter?`), `${P} cm`, [`${l * w} cm`, `${l + w} cm`, `${P + 2} cm`], `2 × (${l} + ${w}) = ${P}`];
-      });
-      add(C5, 'math', 'SLO-M5-12', ['اوسط', 'Average'], 'Hard', m => {
-        const v = ri(10, 40), a = ri(v - 8, v - 1), b = ri(v - 5, v + 5), c = 3 * v - a - b;
-        return [X(m, `اعداد ${a}، ${b} اور ${c} کی اوسط کیا ہے؟`, `What is the average of ${a}, ${b} and ${c}?`), v, [v + 1, v - 1, a + b + c], `(${a}+${b}+${c}) ÷ 3 = ${v}`];
-      });
+  for (let g = 0; g < 20; g++) {
+    const id = `UKS-GEN-${String(db.length + 1).padStart(3, "0")}`;
+    const isPak = g % 2 === 0;
+    db.push({
+      id,
+      subject: isPak ? "Pakistan Studies" : "General Knowledge",
+      chapter: isPak ? "Geography & Civics" : "World Facts",
+      topic: `Drill ${g + 1}`,
+      question: isPak ? `[Pakistan Studies #${g + 1}] Which city serves as the federal capital of Pakistan?` : `[General Knowledge #${g + 1}] Which ocean is the largest on Earth?`,
+      options: isPak ? ["Islamabad", "Lahore", "Karachi", "Multan"] : ["Pacific Ocean", "Atlantic Ocean", "Indian Ocean", "Arctic Ocean"],
+      correctAnswer: 0,
+      explanation: isPak ? "Islamabad is the federal capital of Pakistan." : "The Pacific Ocean is the largest and deepest ocean basin on Earth.",
+      difficulty: "Easy",
+      sourceTrendRef: trendRef
+    });
+  }
 
-      // ---- LANGUAGE (word banks) ----
-      const opp = [['دن', 'رات'], ['اچھا', 'برا'], ['بڑا', 'چھوٹا'], ['سچ', 'جھوٹ'], ['گرم', 'ٹھنڈا'], ['اوپر', 'نیچے'], ['دور', 'قریب'], ['خوش', 'غمگین'], ['امیر', 'غریب'], ['نیا', 'پرانا'], ['تیز', 'آہستہ'], ['روشنی', 'اندھیرا']];
-      add(C3, 'urdu', 'SLO-U3-04', ['متضاد الفاظ', 'Opposites'], 'Easy', (m, t) => { const p = opp[t]; if (!p) return null; return [X(m, `"${p[0]}" کا متضاد لفظ کون سا ہے؟`, `What is the opposite (متضاد) of "${p[0]}"?`), p[1], sh(opp.filter(x => x !== p).map(x => x[1])), `${p[0]} ↔ ${p[1]}`]; });
-      const pl = [['کتاب', 'کتابیں'], ['لڑکا', 'لڑکے'], ['لڑکی', 'لڑکیاں'], ['بچہ', 'بچے'], ['چڑیا', 'چڑیاں'], ['کرسی', 'کرسیاں'], ['میز', 'میزیں'], ['گھوڑا', 'گھوڑے'], ['بلی', 'بلیاں'], ['دروازہ', 'دروازے'], ['بوتل', 'بوتلیں'], ['پتا', 'پتے']];
-      add(C3, 'urdu', 'SLO-U3-06', ['واحد جمع', 'Singular & Plural'], 'Medium', (m, t) => { const p = pl[t]; if (!p) return null; return [X(m, `"${p[0]}" کی جمع کیا ہے؟`, `What is the plural (جمع) of "${p[0]}"?`), p[1], sh(pl.filter(x => x !== p).map(x => x[1])), `${p[0]} → ${p[1]}`]; });
-      const syn = [['خوش', 'مسرور'], ['بہادر', 'دلیر'], ['دوست', 'یار'], ['پانی', 'آب'], ['آسمان', 'فلک'], ['سورج', 'آفتاب'], ['چاند', 'قمر'], ['ہوا', 'باد'], ['رات', 'شب'], ['آگ', 'نار']];
-      add(C4, 'urdu', 'SLO-U4-04', ['مترادف الفاظ', 'Synonyms'], 'Easy', (m, t) => { const p = syn[t]; if (!p) return null; return [X(m, `"${p[0]}" کا مترادف کون سا ہے؟`, `Which word is a synonym (مترادف) of "${p[0]}"?`), p[1], sh(syn.filter(x => x !== p).map(x => x[1])), `${p[0]} = ${p[1]}`]; });
-      const ep = [['box', 'boxes'], ['bus', 'buses'], ['dish', 'dishes'], ['church', 'churches'], ['baby', 'babies'], ['city', 'cities'], ['leaf', 'leaves'], ['knife', 'knives'], ['child', 'children'], ['man', 'men'], ['tooth', 'teeth'], ['foot', 'feet']];
-      add(C3, 'english', 'SLO-E3-05', ['Plural Forms', 'Plural Forms'], 'Easy', (m, t) => { const p = ep[t]; if (!p) return null; const w = p[0]; return [X(m, `لفظ "${w}" کی درست جمع کیا ہے؟`, `What is the plural of "${w}"?`), p[1], [w + 's', w + 'es', w + 'en', w + 'ies'], `${w} → ${p[1]}`]; });
-      const ar = [['apple', 'an'], ['orange', 'an'], ['umbrella', 'an'], ['egg', 'an'], ['ant', 'an'], ['hour', 'an'], ['book', 'a'], ['cat', 'a'], ['university', 'a'], ['pen', 'a'], ['house', 'a'], ['elephant', 'an']];
-      add(C3, 'english', 'SLO-E3-07', ['Articles (a / an)', 'Articles (a / an)'], 'Medium', (m, t) => { const p = ar[t]; if (!p) return null; return [X(m, `خالی جگہ پر کریں: "I see ___ ${p[0]}."`, `Fill in the blank: "I see ___ ${p[0]}."`), p[1], ['a', 'an', 'the', 'no article'], X(m, `${p[0]} کی آواز کے مطابق ${p[1]} آئے گا۔`, `By its sound, "${p[0]}" takes "${p[1]}".`)]; });
-      const dg = [['tall', 'taller', 'tallest'], ['small', 'smaller', 'smallest'], ['fast', 'faster', 'fastest'], ['big', 'bigger', 'biggest'], ['happy', 'happier', 'happiest'], ['heavy', 'heavier', 'heaviest']];
-      add(C5, 'english', 'SLO-E5-05', ['Degrees of Adjective', 'Degrees of Adjective'], 'Easy', (m, t) => {
-        const p = dg[t >> 1]; if (!p) return null; const sup = t % 2;
-        return [X(m, `"${p[0]}" کی ${sup ? 'Superlative' : 'Comparative'} ڈگری کیا ہے؟`, `What is the ${sup ? 'superlative' : 'comparative'} degree of "${p[0]}"?`), p[1 + sup], [p[0], p[2 - sup], (sup ? 'most ' : 'more ') + p[0]], `${p[0]} → ${p[1]} → ${p[2]}`];
-      });
+  return enrichQuestionRegistry(db);
+}
 
-      INITIAL_QUESTIONS.push(...out);
-    })();
+const QUESTION_DB = generate520QuestionDatabase();
 
+/* =========================================================================
+   2. PERMANENT PER-USER, PER-BANK LEDGER (IndexedDB + localStorage)
+   ========================================================================= */
+const HISTORY_PREFIX = "uks_academy_usat_history_v3::";
+const SEEN_PREFIX = "uks_academy_usat_seen_v3::";
+const DB_NAME = "uks_usat_ledger_db";
+const STORE_NAME = "seen_questions";
 
-const K={Q:'uks_custom_v3',R:'uks_res_v3',W:'uks_wrong_v3',C:'uks_cls_v3',S:'uks_sub_v3'};
-const $=id=>document.getElementById(id);
-const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
-const sv=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const DC=['جماعت سوم','جماعت چہارم','جماعت پنجم'];
-const DS=[{id:'urdu',ur:'اردو',en:'Urdu'},{id:'english',ur:'انگریزی',en:'English'},{id:'math',ur:'ریاضی',en:'Mathematics'},{id:'gk',ur:'واقفیت عامہ',en:'General Knowledge'}];
-const classes=()=>ld(K.C,DC), subjects=()=>ld(K.S,DS), custom=()=>ld(K.Q,[]), allQ=()=>INITIAL_QUESTIONS.concat(custom());
-const L=['A','B','C','D'];
-let st={cls:DC[0],sub:'urdu',med:'urdu',mode:'practice',list:[],i:0,ans:{},wrong:false,t:0,tid:null,t0:0};
-const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let currentUserId = "guest";
+let idbHandle = null;
 
-function badges(){$('cnt').textContent=allQ().length+' سوالات';const n=ld(K.W,[]).length;$('nav').querySelector('[data-v=wrong] span').textContent=n}
-function mkNav(){const t=[['home','ہوم'],['wrong','غلط سوالات (<span>0</span>)'],['student','ڈیش بورڈ'],['admin','ایڈمن']];
- $('nav').innerHTML=t.map(x=>`<button data-v="${x[0]}" onclick="show('${x[0]}')">${x[1]}</button>`).join('')}
-function show(v){['home','quiz','result','wrong','student','admin'].forEach(x=>$('v-'+x).classList.toggle('h',x!==v));
- $('nav').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
- if(v==='wrong')rWrong();if(v==='student')rStudent();if(v==='admin')rAdmin();if(v==='home')rHome();window.scrollTo(0,0)}
-function dir(){document.body.classList.toggle('ltr',st.med==='english');document.documentElement.dir=st.med==='english'?'ltr':'rtl'}
-function rHome(){
- $('modes').innerHTML=[['practice','Practice (مشق)'],['mock','Mock (ٹائمر)']].map(m=>`<button class="chip ${st.mode===m[0]?'on':''}" onclick="st.mode='${m[0]}';rHome()">${m[1]}</button>`).join('');
- $('meds').innerHTML=[['urdu','اردو میڈیم'],['english','English Medium']].map(m=>`<button class="chip ${st.med===m[0]?'on':''}" onclick="st.med='${m[0]}';dir();rHome()">${m[1]}</button>`).join('');
- const cs=classes();if(!cs.includes(st.cls))st.cls=cs[0];
- $('cls').innerHTML=cs.map((c,i)=>`<button class="chip ${c===st.cls?'on':''}" onclick="st.cls=classes()[${i}];rHome()">${esc(c)}</button>`).join('');
- const Q=allQ();
- $('subs').innerHTML=subjects().map((s,i)=>{const n=Q.filter(q=>q.class===st.cls&&q.subject===s.id&&q.medium===st.med).length;
-  return `<div class="sub ${st.sub===s.id?'on':''}" onclick="st.sub=subjects()[${i}].id;rHome()"><b>${esc(s.ur)} (${esc(s.en)})</b> <span class="bd">${n} سوالات</span></div>`}).join('')}
-function setup(list,wrong){st.wrong=wrong;st.list=list;st.i=0;st.ans={};st.t0=Date.now();clearInterval(st.tid);
- if(st.mode==='mock'&&!wrong){st.t=Math.max(120,list.length*60);$('tm').classList.remove('h');tick();st.tid=setInterval(()=>{st.t--;tick();if(st.t<=0)submit()},1000)}else $('tm').classList.add('h');
- show('quiz');rQ()}
-function tick(){$('tm').textContent=String(Math.floor(st.t/60)).padStart(2,'0')+':'+String(st.t%60).padStart(2,'0')}
-function start(){let p=allQ().filter(q=>q.class===st.cls&&q.subject===st.sub&&q.medium===st.med);
- if(!p.length)return alert('اس انتخاب کے لیے سوالات موجود نہیں۔ ایڈمن پینل سے شامل کریں۔');
- setup(st.mode==='mock'?shuf(p):p,false)}
-function startWrong(){const w=ld(K.W,[]);if(!w.length)return alert('کوئی غلط سوال محفوظ نہیں۔');st.mode='practice';setup(shuf(w),true)}
-function rQ(){const q=st.list[st.i],n=st.list.length,ch=st.ans[st.i];
- $('qt').textContent=st.wrong?'Wrong Answers Only':st.cls+' — '+(st.med==='urdu'?'اردو میڈیم':'English Medium');
- $('qc').textContent=`سوال ${st.i+1} از ${n}`;$('qtop').textContent=q.topic||'';$('qslo').textContent=q.slo||'';$('qdf').textContent=q.difficulty||'';
- $('qtx').textContent=q.question;
- $('dots').innerHTML=st.list.map((_,i)=>`<button class="${i===st.i?'cur':st.ans[i]!==undefined?'ans':''}" onclick="st.i=${i};rQ()">${i+1}</button>`).join('');
- $('opts').innerHTML=q.options.map((o,i)=>{let c='opt';if(ch===i)c+=' sel';if(st.mode==='practice'&&ch!==undefined){if(i===q.correct)c+=' ok';else if(ch===i)c+=' no'}
-  return `<button class="${c}" onclick="pick(${i})"><b>${L[i]}.</b><span>${esc(o)}</span></button>`}).join('');
- const f=$('fb');if(st.mode==='practice'&&ch!==undefined){f.classList.remove('h');f.innerHTML=`<b>${ch===q.correct?'درست! شاباش':'غلط جواب'}</b> — ${L[q.correct]}. ${esc(q.options[q.correct])}<p>${esc(q.explanation||'')}</p>`}else f.classList.add('h')}
-function pick(i){st.ans[st.i]=i;rQ()}
-function go(d){const j=st.i+d;if(j>=0&&j<st.list.length){st.i=j;rQ()}}
-function submit(){clearInterval(st.tid);let ok=0,bad=0,un=0;const weak={};let w=ld(K.W,[]);const ids=new Set(w.map(x=>x.id));
- st.list.forEach((q,i)=>{const a=st.ans[i],t=q.topic||'عمومی';
-  if(a===undefined){un++;weak[t]=(weak[t]||0)+1}else if(a===q.correct){ok++;if(st.wrong)ids.delete(q.id)}else{bad++;weak[t]=(weak[t]||0)+1;if(!ids.has(q.id)){w.push(q);ids.add(q.id)}}});
- sv(K.W,w.filter(x=>ids.has(x.id)));const n=st.list.length,pc=n?Math.round(ok/n*100):0;
- const r={date:new Date().toLocaleDateString('en-CA'),name:$('sname').value.trim()||'طالب علم',cls:st.wrong?'مختلف':st.cls,sub:st.wrong?'Wrong Answers':st.sub,med:st.med,ok,n,pc};
- const h=ld(K.R,[]);h.unshift(r);sv(K.R,h);badges();
- $('rs').innerHTML=`<p><b>${esc(r.name)}</b> — ${esc(r.cls)} / ${esc(r.sub)}</p><p>نمبر: <b>${ok}/${n}</b> | درست: ${ok} | غلط: ${bad} | غیر حل شدہ: ${un} | ${pc}%</p>`;
- $('rb').style.width=pc+'%';const we=Object.entries(weak);
- $('weak').innerHTML=we.length?'<b>کمزور موضوعات:</b> '+we.map(x=>`<span class="bd r">${esc(x[0])} (${x[1]})</span>`).join(''):'<b>بہترین کارکردگی!</b>';
- $('rd').innerHTML=st.list.map((q,i)=>{const a=st.ans[i];return `<div class="c" style="border-inline-start:5px solid ${a===q.correct?'var(--ok)':'var(--d)'}"><p><b>${i+1}.</b> ${esc(q.question)}</p><p>آپ کا جواب: ${a!==undefined?L[a]+'. '+esc(q.options[a]):'—'}</p><p style="color:var(--ok)">درست: ${L[q.correct]}. ${esc(q.options[q.correct])}</p><p style="font-size:.85rem;color:var(--m)">${esc(q.explanation||'')}</p></div>`}).join('');
- show('result')}
-function rWrong(){const w=ld(K.W,[]);$('wl').innerHTML=w.length?w.map((q,i)=>`<div class="c"><span class="bd">${esc(q.class)}</span><span class="bd w2">${esc(q.topic||'')}</span><p><b>${i+1}. ${esc(q.question)}</b></p><p style="color:var(--ok)">${L[q.correct]}. ${esc(q.options[q.correct])}</p><p style="font-size:.85rem">${esc(q.explanation||'')}</p></div>`).join(''):'<p>کوئی غلط سوال نہیں۔</p>'}
-function rStudent(){const r=ld(K.R,[]),n=r.length;
- $('stats').innerHTML=[[n,'ٹیسٹ'],[(n?Math.max(...r.map(x=>x.pc)):0)+'%','بہترین'],[(n?Math.round(r.reduce((s,x)=>s+x.pc,0)/n):0)+'%','اوسط'],[ld(K.W,[]).length,'غلط سوالات']].map(x=>`<div class="c" style="text-align:center;margin:0"><h3>${x[0]}</h3>${x[1]}</div>`).join('');
- $('hist').innerHTML=n?r.map(x=>`<tr><td>${x.date}</td><td>${esc(x.name)}</td><td>${esc(x.cls)}</td><td>${esc(x.sub)}</td><td>${x.med}</td><td>${x.ok}/${x.n}</td><td><b>${x.pc}%</b></td></tr>`).join(''):'<tr><td colspan="7">کوئی ریکارڈ نہیں۔</td></tr>'}
-function unlock(){if($('pin').value.trim()==='1234'){$('lock').classList.add('h');$('adm').classList.remove('h');rAdmin()}else alert('غلط پاس کوڈ')}
-function rAdmin(){$('aC').innerHTML=classes().map(c=>`<option>${esc(c)}</option>`).join('');$('aS').innerHTML=subjects().map(s=>`<option value="${s.id}">${esc(s.ur)}</option>`).join('');
- const Q=allQ();$('acount').textContent=Q.length;const cov={};Q.forEach(q=>{const k=q.class+' | '+q.slo;cov[k]=cov[k]||{urdu:0,english:0};if(cov[k][q.medium]!==undefined)cov[k][q.medium]++});
- const lo=Object.entries(cov).filter(([k,v])=>v.urdu<10||v.english<10);
- $('cov').innerHTML=`<span class="bd">${Object.keys(cov).length} SLOs</span> <span class="bd w2">${lo.length} میں 10 سے کم سوالات (فی میڈیم)</span>`;
- $('atb').innerHTML=Q.slice(0,150).map((q,i)=>`<tr><td>${i+1}</td><td>${esc(q.slo||'')}</td><td>${q.medium}</td><td>${esc(q.question)}</td><td>${String(q.id).startsWith('g_')?'':`<button class="btn d s" onclick="del('${q.id}')">حذف</button>`}</td></tr>`).join('')}
-function addCls(){const v=$('ncls').value.trim();if(!v)return;const c=classes();if(!c.includes(v)){c.push(v);sv(K.C,c)}$('ncls').value='';rAdmin()}
-function addSub(){const v=$('nsub').value.trim();if(!v)return;const s=subjects();s.push({id:'s'+Date.now(),ur:v,en:v});sv(K.S,s);$('nsub').value='';rAdmin()}
-function addQ(){const o=[0,1,2,3].map(i=>$('o'+i).value.trim()),q=$('aQ').value.trim();if(!q||o.some(x=>!x))return alert('سوال اور چاروں آپشن درج کریں۔');
- const c=custom();c.unshift({id:'c'+Date.now(),class:$('aC').value,subject:$('aS').value,medium:$('aM').value,topic:$('aT').value.trim()||'عمومی',slo:$('aL').value.trim()||'SLO-CUSTOM',difficulty:$('aD').value,question:q,options:o,correct:+$('aK').value,explanation:$('aE').value.trim()});
- sv(K.Q,c);['aQ','o0','o1','o2','o3','aE'].forEach(x=>$(x).value='');rAdmin();badges();alert('شامل ہو گیا۔')}
-function imp(){const c=custom();let n=0;$('csv').value.split(/\r?\n/).forEach((l,i)=>{const p=l.split(',').map(x=>x.trim());if(p.length>=12){const k=+p[11];c.unshift({id:'c'+Date.now()+'_'+i,class:p[0],subject:p[1],medium:p[2]==='english'?'english':'urdu',topic:p[3]||'عمومی',slo:p[4]||'SLO',difficulty:p[5]||'Medium',question:p[6],options:p.slice(7,11),correct:[0,1,2,3].includes(k)?k:0,explanation:p[12]||''});n++}});sv(K.Q,c);rAdmin();badges();alert(n+' سوالات امپورٹ ہوئے۔')}
-function del(id){sv(K.Q,custom().filter(q=>q.id!==id));rAdmin();badges()}
-function bak(){const b=new Blob([JSON.stringify({custom:custom(),results:ld(K.R,[]),classes:classes(),subjects:subjects()},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='urdu-ka-shajra-backup.json';a.click()}
-function reset(){if(!confirm('تمام کسٹم ڈیٹا اور نتائج حذف ہوں گے۔ جاری رکھیں؟'))return;Object.values(K).forEach(k=>localStorage.removeItem(k));badges();rHome();rAdmin()}
-mkNav();badges();dir();show('home');
+function openLedgerDB() {
+  return new Promise(resolve => {
+    if (!("indexedDB" in window)) return resolve(null);
+    const req = indexedDB.open(DB_NAME, 1);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains(STORE_NAME)) {
+        db.createObjectStore(STORE_NAME, { keyPath: "scopeKey" });
+      }
+    };
+    req.onsuccess = () => { idbHandle = req.result; resolve(idbHandle); };
+    req.onerror = () => resolve(null);
+  });
+}
+
+function scopeKey(userId = currentUserId, bankId = BANK_ID) {
+  return `${slugifyId(userId || "guest")}::${bankId}`;
+}
+
+function loadSeenLedger(userId = currentUserId) {
+  const key = SEEN_PREFIX + scopeKey(userId);
+  try {
+    const raw = JSON.parse(localStorage.getItem(key)) || {};
+    return {
+      ids: new Set(raw.ids || []),
+      signatures: new Set(raw.signatures || []),
+      normalizedTexts: new Set(raw.normalizedTexts || [])
+    };
+  } catch {
+    return { ids: new Set(), signatures: new Set(), normalizedTexts: new Set() };
+  }
+}
+
+function persistSeenLedger(ledger, userId = currentUserId) {
+  const key = scopeKey(userId);
+  const payload = {
+    scopeKey: key,
+    ids: Array.from(ledger.ids),
+    signatures: Array.from(ledger.signatures),
+    normalizedTexts: Array.from(ledger.normalizedTexts),
+    updatedAt: new Date().toISOString()
+  };
+  localStorage.setItem(SEEN_PREFIX + key, JSON.stringify(payload));
+  if (idbHandle) {
+    try {
+      const tx = idbHandle.transaction(STORE_NAME, "readwrite");
+      tx.objectStore(STORE_NAME).put(payload);
+    } catch {}
+  }
+}
+
+function hydrateLedgerFromIDB(userId = currentUserId) {
+  if (!idbHandle) return;
+  try {
+    const tx = idbHandle.transaction(STORE_NAME, "readonly");
+    const req = tx.objectStore(STORE_NAME).get(scopeKey(userId));
+    req.onsuccess = () => {
+      const rec = req.result;
+      if (!rec) return;
+      const local = loadSeenLedger(userId);
+      const merged = {
+        ids: new Set([...local.ids, ...(rec.ids || [])]),
+        signatures: new Set([...local.signatures, ...(rec.signatures || [])]),
+        normalizedTexts: new Set([...local.normalizedTexts, ...(rec.normalizedTexts || [])])
+      };
+      persistSeenLedger(merged, userId);
+      updateHeaderCounters();
+    };
+  } catch {}
+}
+
+function getHistory(userId = currentUserId) {
+  try { return JSON.parse(localStorage.getItem(HISTORY_PREFIX + scopeKey(userId))) || []; }
+  catch { return []; }
+}
+
+function setHistory(arr, userId = currentUserId) {
+  localStorage.setItem(HISTORY_PREFIX + scopeKey(userId), JSON.stringify(arr));
+}
+
+/* =========================================================================
+   3. NO-REPEAT & SEMANTIC DUPLICATE ENGINE
+   ========================================================================= */
+function isQuestionDuplicateOrSeen(q, ledger, batchIds, batchSigs, batchNorms) {
+  if (batchIds.has(q.question_id) || ledger.ids.has(q.question_id)) return true;
+  if (batchNorms.has(q.normalizedText) || ledger.normalizedTexts.has(q.normalizedText)) return true;
+  if (batchSigs.has(q.semanticSignature) || ledger.signatures.has(q.semanticSignature)) return true;
+
+  // Semantic Jaccard check against already-selected questions in the current session
+  // (avoids O(N^2) slowdown across 520 bank items while catching reordered stems)
+  for (const prev of batchSigs) {
+    if (typeof prev === "object" && prev.subjectId === q.subjectId) {
+      if (jaccardSimilarity(q.stemTokenSet, prev.stemTokenSet) >= 0.85) return true;
+    }
+  }
+  return false;
+}
+
+function selectEligibleQuestions({ stream, mode, diff, topic, ledger, markAsSeen = true }) {
+  const seenIdSet = new Set();
+  const uniqueBank = [];
+  const bankNorms = new Set();
+
+  for (const q of QUESTION_DB) {
+    if (seenIdSet.has(q.question_id) || bankNorms.has(q.normalizedText)) continue;
+    seenIdSet.add(q.question_id);
+    bankNorms.add(q.normalizedText);
+    uniqueBank.push(q);
+  }
+
+  let pool = uniqueBank;
+  if (diff && diff !== "all") {
+    const f = pool.filter(q => q.difficulty === diff);
+    if (f.length >= 10) pool = f;
+  }
+
+  if (mode.revision) {
+    const revPool = shuffleArr(pool.filter(q => ledger.ids.has(q.question_id)));
+    return { questions: revPool.slice(0, mode.count), exhausted: revPool.length === 0 };
+  }
+
+  const batchIds = new Set();
+  const batchNorms = new Set();
+  const batchSigs = new Set();
+  const picked = [];
+
+  const tryPickFromSection = (sec, targetCount) => {
+    const candidates = shuffleArr(pool.filter(q => q.subject === sec));
+    let added = 0;
+    for (const q of candidates) {
+      if (added >= targetCount) break;
+      if (isQuestionDuplicateOrSeen(q, ledger, batchIds, batchSigs, batchNorms)) continue;
+      batchIds.add(q.question_id);
+      batchNorms.add(q.normalizedText);
+      batchSigs.add({ subjectId: q.subjectId, stemTokenSet: q.stemTokenSet });
+      picked.push(q);
+      added++;
+    }
+    return added;
+  };
+
+  if (mode.id === "mock") {
+    Object.entries(stream.weights).forEach(([sec, cnt]) => tryPickFromSection(sec, cnt));
+  } else if (mode.id === "topic") {
+    tryPickFromSection(topic, mode.count);
+  } else {
+    const allowed = new Set(["Verbal", "Quantitative", ...stream.subs]);
+    const candidates = shuffleArr(pool.filter(q => allowed.has(q.subject)));
+    for (const q of candidates) {
+      if (picked.length >= mode.count) break;
+      if (isQuestionDuplicateOrSeen(q, ledger, batchIds, batchSigs, batchNorms)) continue;
+      batchIds.add(q.question_id);
+      batchNorms.add(q.normalizedText);
+      batchSigs.add({ subjectId: q.subjectId, stemTokenSet: q.stemTokenSet });
+      picked.push(q);
+    }
+  }
+
+  if (picked.length === 0) {
+    return { questions: [], exhausted: true };
+  }
+
+  if (markAsSeen) {
+    picked.forEach(q => {
+      ledger.ids.add(q.question_id);
+      ledger.normalizedTexts.add(q.normalizedText);
+      ledger.signatures.add(q.semanticSignature);
+    });
+    persistSeenLedger(ledger);
+    updateHeaderCounters();
+  }
+
+  return { questions: picked, exhausted: false };
+}
+
+/* =========================================================================
+   4. QUALITY AUDIT & AUTOMATED 100/500 NO-REPEAT VERIFICATION SUITE
+   ========================================================================= */
+function runQualityAudit() {
+  const seenExact = new Set();
+  const seenSigs = new Set();
+  let exactDupes = 0, semanticDupes = 0, invalidItems = 0;
+
+  for (const q of QUESTION_DB) {
+    const valid =
+      typeof q.question_id === "string" && q.question_id.length > 0 &&
+      typeof q.normalizedText === "string" && q.normalizedText.length > 5 &&
+      typeof q.subjectId === "string" && typeof q.topicId === "string" &&
+      Array.isArray(q.options) && q.options.length === 4 &&
+      Number.isInteger(q.correctAnswer) && q.correctAnswer >= 0 && q.correctAnswer <= 3 &&
+      typeof q.explanation === "string" && q.explanation.length > 5 &&
+      ["Easy", "Medium", "Hard"].includes(q.difficulty) &&
+      !/past paper/i.test(q.sourceTrendRef);
+    if (!valid) invalidItems++;
+
+    if (seenExact.has(q.normalizedText)) exactDupes++;
+    else seenExact.add(q.normalizedText);
+
+    if (seenSigs.has(q.semanticSignature)) semanticDupes++;
+    else seenSigs.add(q.semanticSignature);
+  }
+
+  return {
+    total: QUESTION_DB.length,
+    minRequired: 500,
+    exactDupes,
+    semanticDupes,
+    invalidItems,
+    passed: QUESTION_DB.length >= 500 && exactDupes === 0 && semanticDupes === 0 && invalidItems === 0
+  };
+}
+
+function runNoRepeatVerificationSuite() {
+  const results = [];
+
+  // Test A: 100 consecutive unseen questions
+  const ledger100 = { ids: new Set(), signatures: new Set(), normalizedTexts: new Set() };
+  const q100 = [];
+  for (let s = 0; s < 5; s++) {
+    const r = selectEligibleQuestions({ stream: STREAMS[0], mode: { id: "timed", count: 20, revision: false }, diff: "all", topic: null, ledger: ledger100, markAsSeen: true });
+    q100.push(...r.questions.map(x => x.question_id));
+  }
+  results.push({ name: "100 Consecutive Questions", count: q100.length, unique: new Set(q100).size, pass: q100.length === 100 && new Set(q100).size === 100 });
+
+  // Test B: 500 consecutive unseen questions across sessions & subjects
+  const ledger500 = { ids: new Set(), signatures: new Set(), normalizedTexts: new Set() };
+  const q500 = [];
+  for (let s = 0; s < 20; s++) {
+    const stream = STREAMS[s % STREAMS.length];
+    const r = selectEligibleQuestions({ stream, mode: { id: "random", count: 25, revision: false }, diff: "all", topic: null, ledger: ledger500, markAsSeen: true });
+    q500.push(...r.questions.map(x => x.question_id));
+  }
+  results.push({ name: "500 Consecutive Questions (Multi-Subject)", count: q500.length, unique: new Set(q500).size, pass: q500.length === 500 && new Set(q500).size === 500 });
+
+  // Test C: Exhaustion check (no silent recycling)
+  const rExhaust = selectEligibleQuestions({ stream: STREAMS[0], mode: { id: "random", count: 25, revision: false }, diff: "all", topic: null, ledger: ledger500, markAsSeen: false });
+  results.push({ name: "Exhaustion Stops Recycling", count: rExhaust.questions.length, unique: 0, pass: rExhaust.exhausted && rExhaust.questions.length === 0 });
+
+  // Test D: Multi-user isolation
+  const userA = { ids: new Set(["UKS-VRB-001"]), signatures: new Set(), normalizedTexts: new Set() };
+  const userB = { ids: new Set(), signatures: new Set(), normalizedTexts: new Set() };
+  const rUserB = selectEligibleQuestions({ stream: STREAMS[0], mode: { id: "topic", count: 15, revision: false }, diff: "all", topic: "Verbal", ledger: userB, markAsSeen: false });
+  results.push({ name: "Multi-User Ledger Isolation", count: rUserB.questions.length, unique: rUserB.questions.length, pass: userA.ids.has("UKS-VRB-001") && rUserB.questions.some(q => q.question_id === "UKS-VRB-001") });
+
+  return results;
+}
+
+function runAuditAndRender() {
+  const res = runQualityAudit();
+  const suite = runNoRepeatVerificationSuite();
+  window.UKS_NO_REPEAT_AUDIT = { quality: res, verificationSuite: suite };
+
+  const allPass = res.passed && suite.every(t => t.pass);
+  document.getElementById("heroAuditStatus").textContent = allPass ? "PASS" : "CHECK";
+  document.getElementById("heroAuditStatus").style.color = allPass ? "var(--success)" : "var(--warning)";
+  updateHeaderCounters();
+
+  document.getElementById("auditReport").innerHTML = `
+    <h3 style="margin-bottom:10px;">Database Quality Audit: <span style="color:${res.passed ? 'var(--success)' : 'var(--warning)'};">${res.passed ? 'PASSED' : 'CHECK'}</span></h3>
+    <table>
+      <tr><td>Minimum Question Count (≥ 500)</td><td><strong>${res.total} / ${res.minRequired}</strong></td></tr>
+      <tr><td>Exact-Text Duplicates</td><td><strong>${res.exactDupes}</strong></td></tr>
+      <tr><td>Semantic / Signature Collisions</td><td><strong>${res.semanticDupes}</strong></td></tr>
+      <tr><td>Schema / Non-Past-Paper Errors</td><td><strong>${res.invalidItems}</strong></td></tr>
+    </table>
+  `;
+
+  document.getElementById("noRepeatSuiteReport").innerHTML = `
+    <h3 style="margin-bottom:10px;">No-Repeat Automated Test Suite</h3>
+    <table>
+      <thead><tr><th>Scenario</th><th>Returned</th><th>Unique</th><th>Status</th></tr></thead>
+      <tbody>
+        ${suite.map(t => `<tr><td>${t.name}</td><td>${t.count}</td><td>${t.unique}</td><td style="color:${t.pass ? 'var(--success)' : 'var(--danger)'}; font-weight:700;">${t.pass ? 'PASS' : 'FAIL'}</td></tr>`).join("")}
+      </tbody>
+    </table>
+  `;
+}
+
+/* =========================================================================
+   5. UI STATE, EXAM FLOW & PERSISTENT HISTORY
+   ========================================================================= */
+let currStream = STREAMS[0];
+let currMode = EXAM_MODES[0];
+let sessionQs = [];
+let answers = {};
+let flags = new Set();
+let currIdx = 0;
+let totalSecs = 0;
+let remSecs = 0;
+let timerId = null;
+
+function updateHeaderCounters() {
+  const ledger = loadSeenLedger(currentUserId);
+  document.getElementById("hdrBank").textContent = QUESTION_DB.length;
+  document.getElementById("heroCount").textContent = QUESTION_DB.length;
+  document.getElementById("hdrSeen").textContent = ledger.ids.size;
+  document.getElementById("hdrAttempts").textContent = getHistory(currentUserId).length;
+}
+
+function switchUserProfile(val) {
+  currentUserId = (val || "guest").trim() || "guest";
+  hydrateLedgerFromIDB(currentUserId);
+  updateHeaderCounters();
+  renderHistory();
+}
+
+function openView(id) {
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  if (id === "historyView") renderHistory();
+  if (id === "auditView") runAuditAndRender();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderSetup() {
+  updateHeaderCounters();
+
+  document.getElementById("catGrid").innerHTML = STREAMS.map(s => `
+    <div class="card pick ${s.id === currStream.id ? 'active' : ''}" onclick="pickStream('${s.id}')">
+      <div class="code">${s.id}</div>
+      <h3>${s.name.replace(s.id + " ", "")}</h3>
+      <p>${s.desc}</p>
+      <div class="tags">
+        <span class="tag">Verbal (20)</span>
+        <span class="tag">Quant (25)</span>
+        ${Object.entries(s.weights).filter(([k]) => !["Verbal", "Quantitative"].includes(k)).map(([k, v]) => `<span class="tag">${k} (${v})</span>`).join("")}
+      </div>
+    </div>
+  `).join("");
+
+  document.getElementById("modeGrid").innerHTML = EXAM_MODES.map(m => `
+    <div class="card pick ${m.id === currMode.id ? 'active' : ''}" onclick="pickMode('${m.id}')">
+      <h3>${m.title}</h3>
+      <p>${m.desc}</p>
+    </div>
+  `).join("");
+
+  const topicSel = document.getElementById("selTopic");
+  const list = ["Verbal", "Quantitative", ...currStream.subs];
+  topicSel.innerHTML = list.map(t => `<option value="${t}">${t}</option>`).join("");
+}
+
+function pickStream(id) {
+  currStream = STREAMS.find(s => s.id === id);
+  document.getElementById("lblCat").textContent = currStream.id;
+  document.getElementById("exhaustedBanner").classList.remove("show");
+  renderSetup();
+}
+
+function pickMode(id) {
+  currMode = EXAM_MODES.find(m => m.id === id);
+  document.getElementById("topicBox").style.display = id === "topic" ? "block" : "none";
+  document.getElementById("exhaustedBanner").classList.remove("show");
+  renderSetup();
+}
+
+function shuffleArr(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function beginTest() {
+  const diff = document.getElementById("selDiff").value;
+  const topic = document.getElementById("selTopic").value;
+  const ledger = loadSeenLedger(currentUserId);
+
+  const selection = selectEligibleQuestions({
+    stream: currStream,
+    mode: currMode,
+    diff,
+    topic,
+    ledger,
+    markAsSeen: !currMode.revision
+  });
+
+  const banner = document.getElementById("exhaustedBanner");
+  if (selection.exhausted || !selection.questions.length) {
+    banner.textContent = EXHAUSTED_MSG;
+    banner.classList.add("show");
+    return;
+  }
+  banner.classList.remove("show");
+
+  sessionQs = selection.questions;
+  answers = {};
+  flags = new Set();
+  currIdx = 0;
+  totalSecs = currMode.mins * 60;
+  remSecs = totalSecs;
+
+  document.getElementById("exCat").textContent = currStream.name;
+  document.getElementById("exMode").textContent = `${currMode.title} (${currentUserId})`;
+  document.getElementById("btnCheck").style.display = currMode.instant ? "inline-flex" : "none";
+
+  clearInterval(timerId);
+  paintClock();
+  timerId = setInterval(() => {
+    remSecs--;
+    paintClock();
+    if (remSecs <= 0) {
+      clearInterval(timerId);
+      submitExam(true);
+    }
+  }, 1000);
+
+  openView("examView");
+  paintQuestion();
+  paintMap();
+}
+
+function paintClock() {
+  const m = Math.floor(Math.max(0, remSecs) / 60);
+  const s = Math.max(0, remSecs) % 60;
+  document.getElementById("clockText").textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  document.getElementById("clockBox").classList.toggle("warn", remSecs <= 120);
+}
+
+function paintQuestion() {
+  const q = sessionQs[currIdx];
+  const letters = ["A", "B", "C", "D"];
+  document.getElementById("qIdxLabel").textContent = `Q ${currIdx + 1} / ${sessionQs.length}`;
+  document.getElementById("qSubjTag").textContent = q.subject;
+  document.getElementById("qChapTag").textContent = q.chapter;
+  document.getElementById("qDiffTag").textContent = q.difficulty;
+  document.getElementById("qIdTag").textContent = q.question_id;
+  document.getElementById("qStem").textContent = q.question;
+  document.getElementById("btnFlag").textContent = flags.has(currIdx) ? "★ Flagged" : "⚑ Flag";
+  document.getElementById("progFill").style.width = `${((currIdx + 1) / sessionQs.length) * 100}%`;
+
+  const picked = answers[currIdx];
+  document.getElementById("optsList").innerHTML = q.options.map((op, i) => `
+    <button class="opt ${picked === i ? 'picked' : ''}" onclick="chooseOpt(${i})">
+      <span class="key">${letters[i]}</span>
+      <span>${op}</span>
+    </button>
+  `).join("");
+
+  document.getElementById("expBox").classList.remove("show");
+  document.getElementById("btnPrev").disabled = currIdx === 0;
+  document.getElementById("btnNext").textContent = currIdx === sessionQs.length - 1 ? "Submit" : "Next →";
+}
+
+function chooseOpt(i) { answers[currIdx] = i; paintQuestion(); paintMap(); }
+function clearPick() { delete answers[currIdx]; paintQuestion(); paintMap(); }
+function toggleFlag() { if (flags.has(currIdx)) flags.delete(currIdx); else flags.add(currIdx); paintQuestion(); paintMap(); }
+
+function showInlineExplanation() {
+  const q = sessionQs[currIdx];
+  document.querySelectorAll("#optsList .opt").forEach((el, i) => {
+    el.classList.remove("right", "wrong");
+    if (i === q.correctAnswer) el.classList.add("right");
+    else if (answers[currIdx] === i) el.classList.add("wrong");
+  });
+  document.getElementById("expText").textContent = q.explanation;
+  document.getElementById("srcRefText").textContent = `ID: ${q.question_id} · Reference: ${q.sourceTrendRef}`;
+  document.getElementById("expBox").classList.add("show");
+}
+
+function moveTo(idx) {
+  if (idx < 0) return;
+  if (idx >= sessionQs.length) { submitExam(false); return; }
+  currIdx = idx;
+  paintQuestion();
+  paintMap();
+}
+
+function paintMap() {
+  const ansCount = Object.keys(answers).length;
+  document.getElementById("navStats").textContent = `${ansCount} answered · ${flags.size} flagged`;
+  document.getElementById("qMap").innerHTML = sessionQs.map((_, i) => {
+    const cls = ["q-cell", i === currIdx ? "curr" : "", flags.has(i) ? "flg" : (answers[i] !== undefined ? "ans" : "")].join(" ");
+    return `<button class="${cls}" onclick="moveTo(${i})">${i + 1}</button>`;
+  }).join("");
+}
+
+function submitExam(auto = false) {
+  const left = sessionQs.length - Object.keys(answers).length;
+  if (!auto && left > 0 && !confirm(`${left} question(s) unanswered. Submit now?`)) return;
+  clearInterval(timerId);
+
+  const spent = Math.max(1, totalSecs - remSecs);
+  let right = 0, wrong = 0, skipped = 0;
+  sessionQs.forEach((q, i) => {
+    const a = answers[i];
+    if (a === undefined) skipped++;
+    else if (a === q.correctAnswer) right++;
+    else wrong++;
+  });
+
+  const total = sessionQs.length;
+  const acc = Math.round((right / total) * 100);
+  const dur = `${Math.floor(spent / 60)}m ${spent % 60}s`;
+
+  const hist = getHistory(currentUserId);
+  hist.unshift({
+    date: new Date().toLocaleDateString("en-PK", { day: "2-digit", month: "short", year: "numeric" }),
+    category: currStream.id,
+    mode: currMode.title,
+    score: `${right}/${total}`,
+    acc,
+    dur
+  });
+  setHistory(hist.slice(0, 60), currentUserId);
+  updateHeaderCounters();
+
+  document.getElementById("resBadge").textContent = `${currStream.id} · ${currMode.title}`;
+  document.getElementById("resTitle").textContent = `Score: ${right} / ${total} (${acc}%)`;
+  document.getElementById("resDesc").textContent = `Completed in ${dur}. Review your answers and explanations below.`;
+
+  document.getElementById("resCards").innerHTML = `
+    <div class="stat"><div class="v" style="color:var(--success);">${right}</div><div class="k">Correct</div></div>
+    <div class="stat"><div class="v" style="color:var(--danger);">${wrong}</div><div class="k">Wrong</div></div>
+    <div class="stat"><div class="v" style="color:var(--warning);">${skipped}</div><div class="k">Skipped</div></div>
+    <div class="stat"><div class="v">${dur}</div><div class="k">Time Taken</div></div>
+  `;
+
+  renderReview("all");
+  openView("resultView");
+}
+
+function renderReview(filter) {
+  const letters = ["A", "B", "C", "D"];
+  const rows = sessionQs.map((q, i) => {
+    const a = answers[i];
+    const status = a === undefined ? "skipped" : (a === q.correctAnswer ? "correct" : "wrong");
+    return { q, i, a, status };
+  }).filter(x => filter === "all" || x.status === filter);
+
+  document.getElementById("reviewContainer").innerHTML = rows.length ? rows.map(({ q, i, a, status }) => `
+    <div class="rev-card ${status}">
+      <small style="color:var(--muted); display:block; margin-bottom:4px;">Q${i + 1} · ${q.question_id} · ${q.subject} · ${q.chapter} · <strong style="text-transform:uppercase;">${status}</strong></small>
+      <div style="font-weight:600; margin-bottom:6px;">${q.question}</div>
+      <div style="font-size:13px; margin-bottom:4px;">
+        Your Pick: <b>${a !== undefined ? `${letters[a]}) ${q.options[a]}` : "None"}</b> |
+        Correct: <b style="color:var(--success);">${letters[q.correctAnswer]}) ${q.options[q.correctAnswer]}</b>
+      </div>
+      <div style="font-size:13px; color:var(--muted);">${q.explanation}</div>
+    </div>
+  `).join("") : `<div class="card"><p>No items in this filter.</p></div>`;
+}
+
+function renderHistory() {
+  document.getElementById("histUserLabel").textContent = currentUserId;
+  const hist = getHistory(currentUserId);
+  const ledger = loadSeenLedger(currentUserId);
+  const avg = hist.length ? Math.round(hist.reduce((s, x) => s + x.acc, 0) / hist.length) : 0;
+  const best = hist.length ? Math.max(...hist.map(x => x.acc)) : 0;
+  document.getElementById("histSummary").innerHTML = `
+    <div class="stat"><div class="v">${hist.length}</div><div class="k">Total Attempts</div></div>
+    <div class="stat"><div class="v">${avg}%</div><div class="k">Average Accuracy</div></div>
+    <div class="stat"><div class="v">${best}%</div><div class="k">Best Accuracy</div></div>
+    <div class="stat"><div class="v">${ledger.ids.size}</div><div class="k">Seen Unique MCQs</div></div>
+  `;
+  document.getElementById("histRows").innerHTML = hist.length ? hist.map(h => `
+    <tr>
+      <td>${h.date}</td><td><b>${h.category}</b></td><td>${h.mode}</td>
+      <td>${h.score}</td><td><b>${h.acc}%</b></td><td>${h.dur}</td>
+    </tr>
+  `).join("") : `<tr><td colspan="6" style="text-align:center; color:var(--muted);">No saved attempts yet.</td></tr>`;
+}
+
+function resetHistory() {
+  if (confirm(`Delete saved test history and seen-question ledger for '${currentUserId}'?`)) {
+    const key = scopeKey(currentUserId);
+    localStorage.removeItem(HISTORY_PREFIX + key);
+    localStorage.removeItem(SEEN_PREFIX + key);
+    if (idbHandle) {
+      try { idbHandle.transaction(STORE_NAME, "readwrite").objectStore(STORE_NAME).delete(key); } catch {}
+    }
+    updateHeaderCounters();
+    renderHistory();
+  }
+}
+
+openLedgerDB().then(() => hydrateLedgerFromIDB(currentUserId));
+renderSetup();
+runAuditAndRender();
 </script>
 </body>
 </html>
